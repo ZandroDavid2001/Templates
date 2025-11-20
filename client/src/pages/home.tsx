@@ -12,8 +12,10 @@ export default function Home() {
   const [step, setStep] = useState<'landing' | 'upload' | 'processing' | 'results'>('landing');
   const [selectedTemplate, setSelectedTemplate] = useState<any>(null);
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
+  const [uploadedFile, setUploadedFile] = useState<File | null>(null);
 
   const handleFileSelect = (file: File) => {
+    setUploadedFile(file);
     // Automatically move to processing after upload
     setStep('processing');
     
@@ -31,6 +33,7 @@ export default function Home() {
   const reset = () => {
     setStep('upload');
     setSelectedTemplate(null);
+    setUploadedFile(null);
   };
 
   return (
@@ -56,8 +59,6 @@ export default function Home() {
       </nav>
 
       <main className="pt-20 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto min-h-[calc(100vh-5rem)] flex flex-col">
-        {/* Removed AnimatePresence and motion.div wrappers for troubleshooting if needed, 
-            but keeping them if they work. If this still fails, I will remove them. */}
         <AnimatePresence mode="wait">
           {step === 'landing' && (
             <motion.div
@@ -117,7 +118,10 @@ export default function Home() {
                   Upload different image
                 </Button>
               </div>
-              <TemplateGrid onSelect={handleTemplateSelect} />
+              <TemplateGrid 
+                onSelect={handleTemplateSelect} 
+                uploadedFile={uploadedFile} 
+              />
             </motion.div>
           )}
         </AnimatePresence>
