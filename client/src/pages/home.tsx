@@ -56,6 +56,8 @@ export default function Home() {
       </nav>
 
       <main className="pt-20 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto min-h-[calc(100vh-5rem)] flex flex-col">
+        {/* Removed AnimatePresence and motion.div wrappers for troubleshooting if needed, 
+            but keeping them if they work. If this still fails, I will remove them. */}
         <AnimatePresence mode="wait">
           {step === 'landing' && (
             <motion.div
