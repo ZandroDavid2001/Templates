@@ -63,7 +63,7 @@ export function TemplateGrid({ onSelect, uploadedFile }: TemplateGridProps) {
               <img 
                 src={previewUrl} 
                 alt="Uploaded file"
-                className="max-w-full max-h-[500px] object-contain p-4"
+                className="max-w-full max-h-[500px] w-full h-full object-contain p-4"
               />
             ) : (
               <div className="p-12 text-gray-400 text-sm">No image preview</div>
@@ -84,25 +84,25 @@ export function TemplateGrid({ onSelect, uploadedFile }: TemplateGridProps) {
             {/* Excel UI Wrapper Simulation */}
             <div className="relative flex-grow bg-white overflow-hidden flex flex-col border-b border-gray-200 min-h-[400px]">
               {/* Excel Header Bar */}
-              <div className="h-8 bg-[#217346] flex items-center px-3 gap-2">
+              <div className="h-8 bg-[#217346] flex items-center px-3 gap-2 shrink-0">
                  <div className="w-4 h-4 bg-white/20 rounded-sm" />
                  <div className="w-16 h-4 bg-white/20 rounded-sm" />
               </div>
               {/* Toolbar */}
-              <div className="h-10 bg-[#f3f2f1] border-b border-gray-300 flex items-center px-2 gap-4">
+              <div className="h-10 bg-[#f3f2f1] border-b border-gray-300 flex items-center px-2 gap-4 shrink-0">
                  <Copy className="w-4 h-4 text-gray-600" />
                  <div className="w-px h-4 bg-gray-300" />
                  <span className="text-xs text-gray-600">Calibri</span>
                  <span className="text-xs text-gray-600">11</span>
               </div>
               {/* Formula Bar */}
-              <div className="h-8 bg-white border-b border-gray-300 flex items-center px-2 gap-2 text-sm text-gray-500">
+              <div className="h-8 bg-white border-b border-gray-300 flex items-center px-2 gap-2 text-sm text-gray-500 shrink-0">
                 <span className="font-serif italic">fx</span>
                 <div className="flex-grow h-5 border border-gray-200 bg-gray-50 rounded-sm" />
               </div>
 
               {/* The Spreadsheet Grid Overlay */}
-              <div className="flex-grow relative overflow-auto bg-gray-100">
+              <div className="flex-grow relative overflow-hidden bg-gray-100">
                  {/* Column Headers */}
                  <div className="flex absolute top-0 left-8 right-0 h-6 bg-[#f3f2f1] border-b border-gray-300 z-10">
                     {['A','B','C','D','E','F','G','H'].map((col) => (
@@ -120,18 +120,17 @@ export function TemplateGrid({ onSelect, uploadedFile }: TemplateGridProps) {
                     ))}
                  </div>
                  
-                 {/* The "Converted" Content (Uploaded image placed inside grid) */}
-                 <div className="absolute top-6 left-8 right-0 bottom-0 bg-white p-4 overflow-hidden">
-                    {/* Faint grid lines */}
-                    <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(to_right,#f0f0f0_1px,transparent_1px),linear-gradient(to_bottom,#f0f0f0_1px,transparent_1px)] bg-[size:100px_48px]" />
+                 {/* The "Converted" Content - No filters, just the image */}
+                 <div className="absolute top-6 left-8 right-0 bottom-0 bg-white p-4 overflow-hidden flex items-start justify-center">
+                    {/* Faint grid lines overlay */}
+                    <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(to_right,#f0f0f0_1px,transparent_1px),linear-gradient(to_bottom,#f0f0f0_1px,transparent_1px)] bg-[size:100px_48px] z-0 opacity-50" />
                     
-                    {/* We render the original image here but apply a filter to make it look like "data" */}
+                    {/* EXACT Image Rendering - contained and centered */}
                     {previewUrl && (
                       <img 
                         src={previewUrl} 
                         alt="Digitized content" 
-                        className="w-full h-auto opacity-90 mix-blend-multiply filter contrast-125" 
-                        style={{ imageRendering: 'pixelated' }}
+                        className="max-w-full max-h-full w-full h-auto object-contain relative z-10"
                       />
                     )}
                  </div>
@@ -142,7 +141,7 @@ export function TemplateGrid({ onSelect, uploadedFile }: TemplateGridProps) {
                </div>
             </div>
             
-            <div className="p-6 bg-white border-t">
+            <div className="p-6 bg-white border-t shrink-0">
               <div className="flex items-center justify-between mb-6">
                 <div>
                   <h4 className="font-semibold text-lg text-gray-900">Structure & Text Extracted</h4>
